@@ -206,7 +206,7 @@ const cups=document.getElementById('cups');
 for(let i=0;i<8;i++){const c=document.createElement('div');c.className='cup';c.innerHTML='<i></i>';
   c.addEventListener('click',()=>{n=(n===i+1)?i:i+1;S(KEY,n);draw()});cups.appendChild(c)}
 function draw(){[...cups.children].forEach((c,i)=>c.classList.toggle('on',i<n));
-  document.getElementById('wTxt').textContent=n+' / 8';
+  document.getElementById('wTxt').textContent='\u2066'+n+' / 8\u2069';
   document.getElementById('wFg').style.strokeDashoffset=339.3*(1-n/8);
   if(n===8)toast('خلّصت الـ 2 لتر 🎉');}
 draw();</script>
