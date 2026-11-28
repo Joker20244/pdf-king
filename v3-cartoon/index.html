@@ -255,7 +255,8 @@ function hub(){
     </header>
     <div class="search"><input id="q" type="search" placeholder="دوّر على فكرة…"></div>
     <div class="grid" id="grid">${cards}</div>
-    <section class="games-strip rv" id="ideas100">
+    <style>@media (max-width:640px){#ideas100 .gs-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ideas100 .g-btn{padding:10px 8px;font-size:13px;min-height:0}#ideas100 .g-ic{min-width:22px;height:22px;font-size:11px}#ideas100 .gs-h{font-size:14px}}</style>
+<section class="games-strip" id="ideas100">
 <h2 class="gs-h">مكتبة الـ100 فكرة</h2>
 <p style="margin:0 0 10px;opacity:.75;font-size:13px">100 موقع تفاعلي صغير — كل فكرة بتتداس بتشرح نفسها</p>
 <input id="q100" type="search" placeholder="دوّر في الـ100 فكرة…" style="width:100%;box-sizing:border-box;padding:10px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font:inherit;margin-bottom:12px" oninput="var v=this.value;var hide=v.trim().length>0;document.querySelectorAll('#ideas100 .cat100').forEach(function(g){var any=false;g.querySelectorAll('a.g-btn').forEach(function(a){var ok=!hide||a.textContent.indexOf(v)>=0;a.style.display=ok?'':'none';if(ok)any=true});g.style.display=any?'':'none'})">
