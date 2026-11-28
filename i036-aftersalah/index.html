@@ -223,8 +223,8 @@ function draw(){
     if(a.cnt){
       const c=document.createElement('button');c.className='cnt';
       const ck='c-'+cur+'-'+ai;let v=G(ck,0);
-      c.textContent=v+'/'+a.c;
-      c.addEventListener('click',()=>{v=Math.min(a.c,v+1);S(ck,v);c.textContent=v+'/'+a.c;
+      c.textContent='\u2066'+v+'/'+a.c+'\u2069';
+      c.addEventListener('click',()=>{v=Math.min(a.c,v+1);S(ck,v);c.textContent='\u2066'+v+'/'+a.c+'\u2069';
         if(v===a.c)toast('خلصتها ✨')});
       d.appendChild(c)}
     body.appendChild(d)});
