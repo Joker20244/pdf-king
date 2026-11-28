@@ -168,9 +168,9 @@ function openNav(tab){
   sheetEl.querySelectorAll('a.ss-item').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href').startsWith('#'))hideSheet()}));
 }
 (function(){
-  const b1=document.createElement('button');b1.className='fab lib';b1.textContent='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> المكتبة';
+  const b1=document.createElement('button');b1.className='fab lib';b1.textContent='المكتبة'
   b1.addEventListener('click',()=>openNav('lists'));document.body.appendChild(b1);
-  const b2=document.createElement('button');b2.className='fab styles';b2.textContent='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 2a10 10 0 1 0 0 20 1.8 1.8 0 0 0 1.8-1.8c0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.3a1.8 1.8 0 0 1 1.8-1.8H17a5 5 0 0 0 5-5c0-5-4.5-8.9-10-8.9z"/><circle cx="7.5" cy="11.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="16.5" cy="11.5" r="1.2" fill="currentColor" stroke="none"/></svg> الستايلات';
+  const b2=document.createElement('button');b2.className='fab styles';b2.textContent='الستايلات'
   b2.addEventListener('click',()=>openNav('styles'));document.body.appendChild(b2);
 })();
 </script>
