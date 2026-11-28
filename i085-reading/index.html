@@ -209,7 +209,7 @@ ITEMS.forEach((t,i)=>{
 function drawT(){
   const n=Object.values(st).filter(Boolean).length;
   document.getElementById('trFill').style.width=(100*n/ITEMS.length)+'%';
-  document.getElementById('trNum').textContent=n+' / '+ITEMS.length;
+  document.getElementById('trNum').textContent='\u2066'+n+' / '+ITEMS.length+'\u2069';
   if(n===ITEMS.length)toast('برافو! خلّصت الكل');
 }
 document.getElementById('trReset').addEventListener('click',()=>{st={};S(KEY,st);$$('.tr-i').forEach(x=>x.classList.remove('on'));drawT()});
