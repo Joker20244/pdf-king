@@ -208,7 +208,7 @@ function prGo(){prIdx=+sel.value;
   return '<div class="prline"><div class="prtop"><span>السطر '+(i+1)+'</span><span id="prc-'+i+'" class="'+(n===t?'ok':n>t?'over':'')+'">'+n+' / '+t+'</span></div><input dir="rtl" value="'+esc(v)+'" placeholder="اكتب سطرك هنا..." oninput="prIn('+i+',this.value)"></div>'}).join('')+'<p class="mini">لما الرقم يوصل للمطلوب ويبقى أخضر ✔ يبقى سطرك على الميزان</p>'}
 function prIn(i,v){prTxt[prIdx][i]=v;S('p51',prTxt);
  var t=PR[prIdx][1][i],n=prCount(v),c=document.getElementById('prc-'+i);
- c.textContent=n+' / '+t;c.className=n===t?'ok':n>t?'over':''}
+ c.textContent='\u2066'+n+' / '+t+'\u2069';c.className=n===t?'ok':n>t?'over':''}
 function prCopy(){var lines=(prTxt[prIdx]||[]).filter(function(x){return x&&x.trim()});
  if(!lines.length){toast('اكتب حاجة الأول');return}
  var t=PR[prIdx][0]+':\n'+lines.join('\n');
