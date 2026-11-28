@@ -151,9 +151,9 @@ function openNav(tab){
   sheetEl=document.createElement('div');sheetEl.className='sheet-bg';
   const items=M.styles.map(s=>{
     const inner=`<span class="ss-dot" style="background:${s.dot}"></span><span>${esc(s.name)}</span><span class="ss-badge">${s.soon?'لسه':''}</span>`;
-    return s.soon?`<span class="ss-item ss-soon">${inner}</span>`:`<a class="ss-item" href="../${s.id}/index.html">${inner}</a>`;
+    return s.soon?`<span class="ss-item ss-soon">${inner}</span>`:`<a class="ss-item" href="#" data-th="${s.id}" onclick="applyTheme('${s.id}');return false">${inner}</a>`;
   }).join('');
-  let plist=`<a class="ss-item" href="../index.html"><b class="ss-num">م</b><span>الموقع الكبير — المكتبة الرئيسية</span></a>`;
+  let plist=`<a class="ss-item" href="#" onclick="try{localStorage.removeItem('pk-theme')}catch(e){}location.reload();return false"><b class="ss-num">أ</b><span>الستايل الأصلي للفكرة</span><span class="ss-badge"></span></a><a class="ss-item" href="../index.html"><b class="ss-num">م</b><span>الموقع الكبير — المكتبة الرئيسية</span></a>`;
   for(const c of M.cats){
     plist+=`<div class="ss-cat">${esc(c)}</div>`;
     for(const it of M.library.filter(x=>x.cat===c)){
@@ -185,6 +185,16 @@ function openNav(tab){
   const b2=document.createElement('button');b2.className='fab styles';b2.textContent='الستايلات';
   b2.addEventListener('click',()=>openNav('styles'));document.body.appendChild(b2);
 })();
+
+/* in-place style themes (stay on the same idea) */
+var PK_THEMES={"v1-minimal": {"bg": "#FAFAF7", "ink": "#141414", "card": "#FFFFFF", "mut": "#8A8A84", "acc": "#141414", "acc2": "#E7E5DE", "line": "#E7E5DE"}, "v2-magazine": {"bg": "#F4EFE4", "ink": "#191512", "card": "#FFFFFF", "mut": "#6B6257", "acc": "#B91C1C", "acc2": "#F3C1C1", "line": "#D9D0BF"}, "v3-cartoon": {"bg": "#FFF3D6", "ink": "#2B2140", "card": "#FFFFFF", "mut": "#6E6390", "acc": "#9B5DE5", "acc2": "#FFD60A", "line": "#F0DFAF"}, "v4-retro": {"bg": "#2A1810", "ink": "#F6E7C8", "card": "#3A241A", "mut": "#C9A87C", "acc": "#FF9E3D", "acc2": "#D6543C", "line": "#4A3226"}, "v5-cyber": {"bg": "#050807", "ink": "#33FF88", "card": "#0A120D", "mut": "#4DA87C", "acc": "#33FF88", "acc2": "#FFB000", "line": "#123B26"}, "v6-joker": {"bg": "#0C0C0F", "ink": "#FFFFFF", "card": "#17171C", "mut": "#8A8A93", "acc": "#D7FF3E", "acc2": "#5B2BFF", "line": "#2A2A31"}, "v7-navy": {"bg": "#0E1A33", "ink": "#EEF1F8", "card": "#16264A", "mut": "#9AA7C7", "acc": "#D4A017", "acc2": "#2A3D68", "line": "#2A3D68"}, "v8-violet": {"bg": "#0B0618", "ink": "#EFE9FF", "card": "#160D2E", "mut": "#9D8FD0", "acc": "#A855F7", "acc2": "#342166", "line": "#342166"}, "v9-sepia": {"bg": "#F3ECDD", "ink": "#3A3128", "card": "#FFFDF6", "mut": "#8A7D68", "acc": "#E0533D", "acc2": "#CBB890", "line": "#CBB890"}, "v10-blaugrana": {"bg": "#F4F7FD", "ink": "#101C30", "card": "#FFFFFF", "mut": "#5B6B8A", "acc": "#004D98", "acc2": "#A50044", "line": "#DBE4F4"}, "v11-teal": {"bg": "#0F4C5C", "ink": "#F2FBF9", "card": "#135664", "mut": "#B9D8D2", "acc": "#F2A03D", "acc2": "#136F63", "line": "#2A7A86"}, "v12-style1": {"bg": "#16223F", "ink": "#F7F1E3", "card": "#1F2F57", "mut": "#A8B2CC", "acc": "#F08A24", "acc2": "#2C3D6B", "line": "#2C3D6B"}};
+function applyTheme(id){var t=PK_THEMES[id];if(!t)return false;var r=document.documentElement.style;
+r.setProperty('--bg',t.bg);r.setProperty('--ink',t.ink);r.setProperty('--card',t.card);r.setProperty('--mut',t.mut);r.setProperty('--acc',t.acc);r.setProperty('--acc2',t.acc2);r.setProperty('--line',t.line);
+r.setProperty('--pat','radial-gradient(circle at 1px 1px, '+t.acc+'22 1.4px, transparent 0)');
+try{localStorage.setItem('pk-theme',id)}catch(e){}
+var items=document.querySelectorAll('.ss-item[data-th]');for(var i=0;i<items.length;i++){items[i].style.outline=items[i].getAttribute('data-th')===id?'2px solid var(--acc)':'';}
+return false}
+(function(){try{var s=localStorage.getItem('pk-theme');if(s&&PK_THEMES[s])applyTheme(s)}catch(e){}})();
 </script>
 <script>
 var PR=[['لحن مهرجان سريع',[8,8,8,8]],['لحن طرب هادي',[10,10,8,10]],['لحن راب',[12,12,12,12]],['لحن موال',[9,9,9]]];
