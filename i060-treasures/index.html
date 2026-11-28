@@ -223,7 +223,7 @@ function trDraw(){var done=0;
   return '<div class="trc'+(TRD[i]?' done':'')+'" onclick="trTgl('+i+')"><div class="trh"><span class="trarea">'+t[0]+'</span><b>'+t[1]+'</b></div><p>'+t[2]+'</p><div class="trf">'+(TRD[i]?'✔ لقيتها':'دوس لما تلاقيها')+'</div></div>'}).join('');
  var p=Math.round(done*100/TR.length);
  document.getElementById('trBar').style.width=p+'%';
- document.getElementById('trN').textContent=done+'/'+TR.length+(done===TR.length?' 🏆':'')}
+ document.getElementById('trN').textContent='\u2066'+done+'/'+TR.length+(done===TR.length?' 🏆':'')+'\u2069'}
 function trTgl(i){TRD[i]=!TRD[i];S('found',TRD);trDraw()}
 trDraw();
 </script>
